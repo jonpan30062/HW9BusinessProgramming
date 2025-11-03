@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';">
+  <title>Customer CRM</title>
+  <style>
+    body {
+      width: 300px;
+      padding: 30px;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #ffffff;
+    }
+
+    h1 {
+      font-size: 36px;
+      font-weight: normal;
+      margin-bottom: 30px;
+      color: #000;
+      text-align: left;
+      line-height: 1.2;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: normal;
+      color: #999;
+      font-size: 12px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-bottom: 1px solid #ddd;
+      box-sizing: border-box;
+      font-size: 14px;
+      background-color: transparent;
+    }
+
+    input:focus {
+      outline: none;
+      border-bottom: 1px solid #000;
+    }
+
+    input::placeholder {
+      color: #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #000;
+      color: white;
+      border: none;
+      border-radius: 0;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: normal;
+      margin-top: 10px;
+      margin-bottom: 30px;
+    }
+
+    button:hover {
+      background-color: #333;
+    }
+
+    button:active {
+      background-color: #000;
+    }
+
+    .customers-section {
+      border-top: 1px solid #eee;
+      padding-top: 20px;
+    }
+
+    .customers-section h2 {
+      font-size: 14px;
+      margin-bottom: 15px;
+      color: #666;
+      font-weight: normal;
+    }
+
+    #customer-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .customer-item {
+      background-color: #fafafa;
+      padding: 12px;
+      margin-bottom: 8px;
+      border-radius: 2px;
+      border-left: 2px solid #000;
+    }
+
+    .customer-name {
+      font-weight: 500;
+      color: #000;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    .customer-email {
+      color: #999;
+      font-size: 12px;
+    }
+
+    .empty-message {
+      color: #ccc;
+      font-style: italic;
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+    }
+
+    .error-message {
+      color: #ff0000;
+      font-size: 11px;
+      margin-top: 5px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Customer<br>Management</h1>
+
+  <div class="form-group">
+    <label for="customer-name">Customer Name</label>
+    <input type="text" id="customer-name" placeholder="">
+    <div id="name-error" class="error-message"></div>
+  </div>
+
+  <div class="form-group">
+    <label for="customer-email">Email</label>
+    <input type="email" id="customer-email" placeholder="">
+    <div id="email-error" class="error-message"></div>
+  </div>
+
+  <button id="save-customer">Save</button>
+
+  <div class="customers-section">
+    <h2>Saved Customers</h2>
+    <ul id="customer-list"></ul>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
